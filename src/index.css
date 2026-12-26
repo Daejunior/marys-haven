@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Colour system */
+  --color-forest: #0F3D2E;
+  --color-forest-700: #0B2E23;
+  --color-forest-900: #061A13;
+
+  --color-ivory: #F7F4EC;
+  --color-ivory-200: #EFEADD;
+
+  --color-gold: #C8A96A;
+  --color-gold-600: #A98B4E;
+
+  --color-terra: #B4643C;
+
+  --color-charcoal: #1C1C1A;
+  --color-stone: #6B6B66;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Letter-spacing tokens */
+  --tracking-widest: 0.2em;
+  --tracking-ultra: 0.28em;
+
+  /* Container width */
+  --width-8xl: 1440px;
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base layer ---------- */
+@layer base {
+  :root {
+    --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+  h1 { font-weight: 400; letter-spacing: -0.02em; }
+  h2 { font-weight: 400; letter-spacing: -0.015em; }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-forest);
+  }
+}
+
+/* ---------- Custom utilities ---------- */
+@utility grain {
+  position: relative;
+}
+@utility grain-before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility hairline {
+  height: 1px;
+  background-color: color-mix(in oklab, var(--color-charcoal) 10%, transparent);
+}
+@utility hairline-gold {
+  height: 1px;
+  background-color: color-mix(in oklab, var(--color-gold) 40%, transparent);
+}
+
+@utility underline-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-lux);
+}
+@utility underline-grow-hover {
+  background-size: 100% 1px;
+}

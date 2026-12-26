@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maryshavenofhope.org/sitemap.xml
